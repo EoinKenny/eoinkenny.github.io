@@ -16,7 +16,7 @@
       <title>Show the judge a neighbour.</title>
       <link>https://eoinkenny.github.io/blog/show-the-judge-a-neighbour/</link>
       <guid>https://eoinkenny.github.io/blog/show-the-judge-a-neighbour/</guid>
-      <description>A small probe flags a sentence. An LLM judge dismisses it. One labelled example changes the verdict. What can that reversal teach us about explanations?</description>
+      <description>Can an AI judge learn from three examples when two point to the wrong answer? Compare seven prompts across eleven judges and see which calls we could skip.</description>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
