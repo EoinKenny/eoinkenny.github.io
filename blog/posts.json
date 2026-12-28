@@ -17,7 +17,7 @@
     "slug": "show-the-judge-a-neighbour",
     "title": "A simple trick to improve chain-of-thought monitoring",
     "date": "2026-10-26",
-    "minutes": 3,
+    "minutes": 5,
     "description": "Taking insights for the human factor's literature, we can improve the ability of LLM judges at scalable oversight.",
     "image": "assets/title.png",
     "image_alt": "A nearby labelled training example helps an LLM judge reconsider a probe's prediction.",
