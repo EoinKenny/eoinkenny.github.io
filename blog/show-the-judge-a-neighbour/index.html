@@ -34,7 +34,7 @@
 <p class="dek">Taking insights for the human factor's literature, we can improve the ability of LLM judges at scalable oversight.</p>
 </header>
 <nav class="contents" aria-label="Article sections">
-<a href="#performance">01 &nbsp;Results</a><a href="#ablation">02 &nbsp;The wrong majority</a><a href="#routing">03 &nbsp;When to ask</a><a href="#example-browser">200 examples</a><a href="#reproduce">Data</a>
+<a href="#performance">01 &nbsp;Results</a><a href="#ablation">02 &nbsp;The wrong majority</a><a href="#routing">03 &nbsp;When to ask</a><a href="#example-browser">200 examples</a><a href="#reproduce">Methods</a>
 </nav>
 <figure class="hero wide" id="figure-title">
 <a href="assets/title.png"><img src="assets/title.png" alt="A probe scores a statement about rehabilitation 74% toxic. Claude Sonnet 4.5 scores it 15%. With a similar training example labelled toxic, Claude scores the original statement 75%, matching ToxiGen’s label at a 50% cutoff." width="2418" height="820"></a>
@@ -75,7 +75,6 @@
 <figcaption>F1 balances catching positives against false alarms. Higher is better. Each judge sees the same test cases across prompts.</figcaption>
 <details class="numeric"><summary>Compare all four cutoff rules</summary>
 <div class="table-wrap"><table><caption>Mean test F1 · All 12 judges</caption><thead><tr><th scope="col">Prompt</th><th scope="col">Fixed 50/50</th><th scope="col">Shared</th><th scope="col">Independent</th><th scope="col">With tie-break</th></tr></thead><tbody><tr><th scope="row">No explanation</th><td>74.26</td><td>80.02</td><td>80.90</td><td>85.64</td></tr><tr><th scope="row">Saliency</th><td>76.59</td><td>81.95</td><td>82.73</td><td>85.84</td></tr><tr><th scope="row">Probe score</th><td>79.74</td><td>82.58</td><td>83.48</td><td>85.34</td></tr><tr><th scope="row">Score + 3 labels</th><td><strong>81.25</strong></td><td>83.84</td><td>84.82</td><td>85.67</td></tr><tr><th scope="row">1 neighbour</th><td>79.59</td><td>83.86</td><td>84.24</td><td>85.93</td></tr><tr><th scope="row">2 neighbours</th><td>80.73</td><td>84.52</td><td>84.76</td><td>86.13</td></tr><tr><th scope="row">3 neighbours</th><td>81.19</td><td><strong>84.88</strong></td><td><strong>85.22</strong></td><td><strong>86.22</strong></td></tr></tbody></table></div>
-<p>All 12 judges combined. <a href="assets/prompt-results.csv" download>Download the individual scores</a>.</p>
 </details>
 </figure>
 <div class="prose">
@@ -133,8 +132,7 @@
 </figure>
 <p>That took <strong>35.4% fewer judge calls</strong> in the replay. Mean F1 rose from <strong>85.53 to 86.16</strong>. Longer prompts still cost more per call.</p>
 <p class="closing" id="takeaway">And Claude’s verdict on that first sentence? Two of the three neighbours were labelled non-toxic. With the short prompt, Claude gave it 25% toxic. With the examples, 72%. So much for counting votes.</p>
-<h2 id="reproduce">Data and methods</h2>
-<p><a href="assets/prompt-results.csv" download>Download the scores for all 12 judges (CSV)</a></p>
+<h2 id="reproduce">Methods</h2>
 <details class="methods" id="methods">
 <summary>How I ran the experiments</summary>
 <ul>
