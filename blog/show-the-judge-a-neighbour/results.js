@@ -8,7 +8,7 @@
   const ticks = document.querySelectorAll('#scores .axis b');
   const notes = [
     'Both the probe and the judge flag a case at 50% or above.',
-    'Each original prompt takes a turn choosing cutoffs. All seven use those same cutoffs, then we average the results.',
+    'We apply the same cutoffs to all seven prompts and average over the six original prompts’ choices.',
     'Each prompt gets its own pair of cutoffs chosen to maximise validation F1.',
     'Each prompt can also use a second probe cutoff to decide cases right on the judge’s boundary.'
   ];
@@ -17,13 +17,9 @@
     const values = f1[select.value].map(row => row[policy]);
     // Preserve a common scale across all policies for each judge.
     const scores = f1[select.value].flat();
-    let step = 4;
-    let start = 72;
-    while (Math.min(...scores) < start + 0.25 || Math.max(...scores) > start + step * 4 - 0.25) {
-      ++step;
-      start = Math.max(0, 88 - step * 4);
-      if (step >= 22) { step = 25; start = 0; break; }
-    }
+    const end = Math.min(100, Math.max(88, Math.ceil(Math.max(...scores) + 0.25)));
+    const step = Math.max(4, Math.ceil((end - Math.min(...scores) + 0.25) / 4));
+    const start = end - 4 * step;
     buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === policy)));
     document.getElementById('policy-note').textContent = notes[policy];
     rows.forEach((row,i) => {
@@ -36,7 +32,7 @@
     edge.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta).toFixed(2);
     edge.classList.toggle('negative',delta < 0);
     document.getElementById('edge-label').textContent =
-      'F1 points for three full neighbours compared with the probe score and three labels.';
+      'F1 points for three neighbours versus the probe score and three labels.';
   }
   buttons.forEach((button,i) => button.addEventListener('click', () => { policy = i; draw(); }));
   select.addEventListener('change',draw);
