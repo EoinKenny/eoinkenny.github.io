@@ -13,10 +13,10 @@
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Show the judge a neighbour.</title>
+      <title>A simple trick to improve chain-of-thought monitoring</title>
       <link>https://eoinkenny.github.io/blog/show-the-judge-a-neighbour/</link>
       <guid>https://eoinkenny.github.io/blog/show-the-judge-a-neighbour/</guid>
-      <description>I gave 12 AI judges three labelled examples. Nearly half the gain over one example came when the majority pointed the wrong way.</description>
+      <description>Taking insights for the human factor's literature, we can improve the ability of LLM judges at scalable oversight.</description>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
